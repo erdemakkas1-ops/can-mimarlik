@@ -466,3 +466,4 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .ph--ig .ph-t{font:500 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .ph--ig svg{position:absolute;right:20px;bottom:20px;width:26px;height:26px;opacity:.6}
 .pcard:hover .ph--ig .ph-n{transform:translateX(6px)}
+.ph-tag{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:99px;background:rgba(27,25,22,.62);color:#efebe4;font:500 .62rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(4px)}
