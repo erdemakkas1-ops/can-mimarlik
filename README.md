@@ -20,7 +20,7 @@ After editing the two inline scripts in `index.html`: `python3 tools/csp.py`.
 
 1. Ask for: phone / WhatsApp, e-mail, city, logo (vector), full-size photos of finished projects.
 2. Put the photos into the Projeler cards (`.ph--ig` panels in `index.html`) and swap the film frames
-   for their own interiors (prompts in the Arqli `GEMINI.md`).
+   for their own interiors (prompts in `GEMINI.md`, written for Can's walnut-and-travertine look).
 3. Confirm the services list and the five process steps.
 4. og:image / og:url / canonical point at the GitHub Pages address; update them if the domain changes, and regenerate `img/og.jpg` from the new film frame.
 5. Deploy: this folder is self-contained, so it can be moved to its own repo (its `.vercelignore` and
