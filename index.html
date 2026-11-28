@@ -33,9 +33,9 @@
 }
 </script>
 <link rel="preload" href="img/film/1-plan.webp" as="image" fetchpriority="high" media="(min-aspect-ratio:4/5)">
-<link rel="preload" href="img/film/1-plan.webp" as="image" fetchpriority="high" media="(max-aspect-ratio:4/5)">
+<link rel="preload" href="img/film/1-plan-m.webp" as="image" fetchpriority="high" media="(max-aspect-ratio:4/5)">
 <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="css/site.css?v=22">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,10 +85,10 @@
   <section class="film" id="film" aria-label="Bir salonun eskizden akşam ışığına hikâyesi">
     <div class="stage">
       <div class="frames">
-        <picture class="fr fr-1"><img src="img/film/1-plan.webp" width="1280" height="714" alt="" fetchpriority="high"></picture>
-        <picture class="fr fr-2"><img src="img/film/2-doku.webp" width="1280" height="714" alt=""></picture>
-        <picture class="fr fr-3"><img src="img/film/3-gunduz.webp" width="1280" height="714" alt=""></picture>
-        <picture class="fr fr-4"><img src="img/film/4-aksam.webp" width="1280" height="714" alt="Akşam ışığında salon: gizli LED'li traverten ve ceviz çıtalı TV duvarı, kavisli bouclé kanepe, traverten sehpa, deri berjer ve sıva altı spotlar"></picture>
+        <picture class="fr fr-1"><source media="(max-aspect-ratio:4/5)" srcset="img/film/1-plan-m.webp" width="720" height="1290"><img src="img/film/1-plan.webp" width="1280" height="714" alt="" fetchpriority="high"></picture>
+        <picture class="fr fr-2"><source media="(max-aspect-ratio:4/5)" srcset="img/film/2-doku-m.webp" width="720" height="1290"><img src="img/film/2-doku.webp" width="1280" height="714" alt=""></picture>
+        <picture class="fr fr-3"><source media="(max-aspect-ratio:4/5)" srcset="img/film/3-gunduz-m.webp" width="720" height="1290"><img src="img/film/3-gunduz.webp" width="1280" height="714" alt=""></picture>
+        <picture class="fr fr-4"><source media="(max-aspect-ratio:4/5)" srcset="img/film/4-aksam-m.webp" width="720" height="1290"><img src="img/film/4-aksam.webp" width="1280" height="714" alt="Akşam ışığında salon: gizli LED'li traverten ve ceviz çıtalı TV duvarı, kavisli bouclé kanepe, traverten sehpa, deri berjer ve sıva altı spotlar"></picture>
         <i class="seam"></i>
       </div>
       <div class="scrim"></div>
@@ -126,16 +126,16 @@
 
       <!-- data-p / data-m: a point on the 16:9 / 9:16 frame as fractions of its width and height; data-from / data-to: film seconds -->
       <div class="tags" aria-hidden="true">
-        <div class="tag" data-p="0.53,0.30" data-m="0.53,0.30" data-from="0.7" data-to="2.3"><span>TV duvarı · traverten</span></div>
-        <div class="tag" data-mob="0" data-p="0.34,0.42" data-from="0.9" data-to="2.3"><span>Ahşap çıta panel</span></div>
-        <div class="tag" data-p="0.86,0.40" data-from="4.1" data-to="5.3"><span>Sıva · sıcak bej</span></div>
-        <div class="tag" data-mob="0" data-p="0.52,0.90" data-m="0.50,0.90" data-from="4.3" data-to="5.3"><span>Malzeme numuneleri</span></div>
-        <div class="tag" data-mob="0" data-p="0.30,0.67" data-from="4.5" data-to="5.3"><span>Ceviz alçak dolap</span></div>
-        <div class="tag" data-p="0.33,0.72" data-from="6.9" data-to="8.3"><span>Bouclé kanepe</span></div>
-        <div class="tag" data-mob="0" data-p="0.58,0.76" data-m="0.69,0.76" data-from="7.1" data-to="8.3"><span>Traverten sehpa</span></div>
-        <div class="tag" data-mob="0" data-p="0.88,0.76" data-from="7.3" data-to="8.3"><span>Deri berjer</span></div>
-        <div class="tag" data-p="0.53,0.24" data-m="0.53,0.24" data-from="10" data-to="10.95"><span>Gizli LED · 2700 K</span></div>
-        <div class="tag" data-mob="0" data-p="0.72,0.18" data-from="10.1" data-to="10.95"><span>Sıva altı spot</span></div>
+        <div class="tag" data-p="0.53,0.30" data-m="0.53,0.430" data-from="0.7" data-to="2.3"><span>TV duvarı · traverten</span></div>
+        <div class="tag" data-mob="0" data-p="0.34,0.42" data-m="0.33,0.490" data-from="0.9" data-to="2.3"><span>Ahşap çıta panel</span></div>
+        <div class="tag" data-p="0.86,0.40" data-m="0.88,0.470" data-from="4.1" data-to="5.3"><span>Sıva · sıcak bej</span></div>
+        <div class="tag" data-mob="0" data-p="0.52,0.90" data-m="0.51,0.740" data-from="4.3" data-to="5.3"><span>Malzeme numuneleri</span></div>
+        <div class="tag" data-mob="0" data-p="0.30,0.67" data-m="0.62,0.575" data-from="4.5" data-to="5.3"><span>Ceviz alçak dolap</span></div>
+        <div class="tag" data-p="0.33,0.72" data-m="0.33,0.600" data-from="6.9" data-to="8.3"><span>Bouclé kanepe</span></div>
+        <div class="tag" data-mob="0" data-p="0.58,0.76" data-m="0.58,0.600" data-from="7.1" data-to="8.3"><span>Traverten sehpa</span></div>
+        <div class="tag" data-mob="0" data-p="0.88,0.76" data-m="0.90,0.625" data-from="7.3" data-to="8.3"><span>Deri berjer</span></div>
+        <div class="tag" data-p="0.53,0.24" data-m="0.53,0.418" data-from="10" data-to="10.95"><span>Gizli LED · 2700 K</span></div>
+        <div class="tag" data-mob="0" data-p="0.72,0.18" data-m="0.54,0.360" data-from="10.1" data-to="10.95"><span>Sıva altı spot</span></div>
       </div>
 
       <nav class="rail" aria-label="Film bölümleri">
@@ -417,7 +417,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/site.js?v=3"></script>
-<script src="js/film.js?v=8"></script>
+<script src="js/film.js?v=9"></script>
 <script type="module" src="js/studio.js?v=5"></script>
 </body>
 </html>

@@ -33,7 +33,6 @@
     // a slow push-in over the whole film
     const s = 1.07 - .07 * t / T_END;
     frames.style.transform = `scale(${s.toFixed(4)})`;
-    stage.classList.toggle('at-intro', t <= .35);
     intro.classList.toggle('off', t > .35); introShade.classList.toggle('off', t > .35);
     chaps.forEach(c => c.classList.toggle('on', t >= +c.dataset.from && t < +c.dataset.to));
     endEl.classList.toggle('on', t > 11.05);
@@ -43,16 +42,11 @@
     // tags sit on points of the picture: map them through object-fit: cover, the object-position and the push-in
     // object-fit: cover; object-position 52% 50% on the wide frames, centred on the tall ones (keep in step with the CSS)
     // wide screens: object-fit: cover, object-position 52% 50%; tall screens: see below
-    const IA = 1280 / 714;
-    let rw, rh, ox, oy;
-    if (portrait.matches) {
-      // a band under the header, 52% (62% on screens 720px or taller) of the stage tall, object-fit: cover at 52% 50% (keep in step with the CSS)
-      const top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head')) || 70) + 6, bh = H * (H >= 720 ? .62 : .52);
-      rw = W / bh > IA ? W : bh * IA; rh = rw / IA; ox = (W - rw) * .52; oy = top + (bh - rh) * .5;
-    }
-    else { rw = W / H > IA ? W : H * IA; rh = rw / IA; ox = (W - rw) * .52; oy = (H - rh) * .5; }
+    // object-fit: cover; object-position 52% 50% on the wide frames, centred on the tall ones (keep in step with the CSS)
+    const IA = portrait.matches ? 720 / 1290 : 1280 / 714, POS = portrait.matches ? [.5, .5] : [.52, .5];
+    const rw = W / H > IA ? W : H * IA, rh = rw / IA, ox = (W - rw) * POS[0], oy = (H - rh) * POS[1];
     for (const g of tags) {
-      const p = g.d;
+      const p = portrait.matches ? g.m : g.d;
       const on = !!p && t >= g.from && t < g.to && !(phone.matches && g.el.dataset.mob === '0');
       g.el.classList.toggle('on', on);
       if (!on) continue;

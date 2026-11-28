@@ -12,7 +12,7 @@ After editing the two inline scripts in `index.html`: `python3 tools/csp.py`.
 
 - Real: name, bio line, services, copy themes and the six post links in **Projeler** (taken from the
   Instagram profile and its latest posts). DM goes to `ig.me/m/canmimarlik_studio` (`js/site.js`).
-- Film: four Gemini frames of one living room (plan, doku, gündüz, akşam) made for Can's walnut-and-travertine look, `img/film/`, written by `python3 tools/keyframes.py` from `gemini/` (kept out of git). The 9:16 phone frames are centre crops of the wide ones until real 9:16 frames are generated (the prompt is in `GEMINI.md`).
+- Film: four Gemini frames of one living room (plan, doku, gündüz, akşam) made for Can's walnut-and-travertine look, `img/film/`, written by `python3 tools/keyframes.py` from `gemini/` (kept out of git). The 9:16 phone frames (`*-m`) were generated from the day frame; `tools/keyframes.py` scales and moves each so the media wall lands on the day frame's (`PHONE` table), then writes 720 x 1290 WebP. Tags carry both `data-p` (wide frame) and `data-m` (tall frame) points.
 - Service pictures: six Gemini images in `img/hizmet/` (`GEMINI.md`). The studio picture (`img/studyo-doku.webp`) is Gemini too.
   visualisations (generated, not Can Mimarlık projects). **Projeler** cards are numbered panels
   because we have none of their photos yet.
