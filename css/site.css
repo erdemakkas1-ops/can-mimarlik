@@ -98,7 +98,9 @@ p{text-wrap:pretty}
 .live-film .film .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .frames{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
 .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
-@media (max-aspect-ratio:4/5){.fr img{object-position:50% 50%}}
+/* tall screens: the whole room fits the width, the picture sits in the upper middle and the text below it */
+@media (max-aspect-ratio:4/5){.fr img{object-fit:contain;object-position:50% 36%}.frames{transition:opacity .6s}.stage.at-intro .frames{opacity:.3}}
+.live-film .film .stage{background:#1b1916}
 .fr-1,.fr-2,.fr-3,.seam{display:none}
 .live-film .film .fr-1,.live-film .film .fr-2,.live-film .film .fr-3,.live-film .film .seam{display:block}
 .live-film .film .fr-2 img{clip-path:inset(0 100% 0 0)}

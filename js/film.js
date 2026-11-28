@@ -34,6 +34,7 @@
     // a slow push-in over the whole film
     const s = 1.07 - .07 * t / T_END;
     frames.style.transform = `scale(${s.toFixed(4)})`;
+    stage.classList.toggle('at-intro', t <= .35);
     intro.classList.toggle('off', t > .35); introShade.classList.toggle('off', t > .35);
     chaps.forEach(c => c.classList.toggle('on', t >= +c.dataset.from && t < +c.dataset.to));
     endEl.classList.toggle('on', t > 11.05);
@@ -42,10 +43,13 @@
     railBtns.forEach((b, i) => { b.classList.toggle('on', i === ci); b.setAttribute('aria-current', i === ci ? 'step' : 'false'); });
     // tags sit on points of the picture: map them through object-fit: cover, the object-position and the push-in
     // object-fit: cover; object-position 52% 50% on the wide frames, centred on the tall ones (keep in step with the CSS)
-    const IA = portrait.matches ? 572 / 1024 : 1024 / 572, POS = portrait.matches ? [.5, .5] : [.52, .5];
-    const rw = W / H > IA ? W : H * IA, rh = rw / IA, ox = (W - rw) * POS[0], oy = (H - rh) * POS[1];
+    // wide screens: object-fit: cover, object-position 52% 50%; tall screens: object-fit: contain, 50% 36% (keep in step with the CSS)
+    const IA = 1280 / 714;
+    let rw, rh, ox, oy;
+    if (portrait.matches) { rw = Math.min(W, H * IA); rh = rw / IA; ox = (W - rw) * .5; oy = (H - rh) * .36; }
+    else { rw = W / H > IA ? W : H * IA; rh = rw / IA; ox = (W - rw) * .52; oy = (H - rh) * .5; }
     for (const g of tags) {
-      const p = portrait.matches ? g.m : g.d;
+      const p = g.d;
       const on = !!p && t >= g.from && t < g.to && !(phone.matches && g.el.dataset.mob === '0');
       g.el.classList.toggle('on', on);
       if (!on) continue;
