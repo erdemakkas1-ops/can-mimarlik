@@ -161,9 +161,12 @@ html:not(.live-film) .film .scrim-intro{display:none}
   .scrim{background:linear-gradient(rgba(20,19,17,.6),rgba(20,19,17,0) 24%),linear-gradient(0deg,rgba(20,19,17,.92),rgba(20,19,17,.45) 36%,rgba(20,19,17,0) 52%)}
   .scrim-intro{background:linear-gradient(rgba(20,19,17,.9),rgba(20,19,17,.68) 46%,rgba(20,19,17,0) 70%)}
   .intro{top:calc(var(--head) + env(safe-area-inset-top,0px) + 14px)}
-  .intro h1{font-size:clamp(2.6rem,12vw,3.8rem);margin-top:14px}
-  .intro p{margin-top:14px;font-size:.98rem}
-  .hint{margin-top:18px}
+  .intro .eyebrow{font-size:.62rem;letter-spacing:.1em;gap:8px}
+  .intro .eyebrow::before{width:18px}
+  .intro h1{font-size:clamp(2rem,9.4vw,2.9rem);margin-top:12px;line-height:.96}
+  .intro p{margin-top:12px;font-size:.88rem;line-height:1.5;max-width:26rem}
+  .hint{margin-top:14px;font-size:.62rem}
+  .hint i{height:30px}
   .chap{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   .chap h2{font-size:2.6rem;margin:10px 0 10px}
   .chap p{font-size:.95rem}
@@ -469,3 +472,5 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .ph--ig svg{position:absolute;right:20px;bottom:20px;width:26px;height:26px;opacity:.6}
 .pcard:hover .ph--ig .ph-n{transform:translateX(6px)}
 .ph-tag{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:99px;background:rgba(27,25,22,.62);color:#efebe4;font:500 .62rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(4px)}
+
+@media (max-width:760px) and (max-height:640px){.intro{top:calc(var(--head) + 6px)}.intro h1{font-size:clamp(1.8rem,8.4vw,2.4rem)}.intro p{font-size:.82rem;margin-top:8px}.hint{margin-top:10px}}
