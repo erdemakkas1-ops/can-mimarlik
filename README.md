@@ -12,7 +12,7 @@ After editing the two inline scripts in `index.html`: `python3 tools/csp.py`.
 
 - Real: name, bio line, services, copy themes and the six post links in **Projeler** (taken from the
   Instagram profile and its latest posts). DM goes to `ig.me/m/canmimarlik_studio` (`js/site.js`).
-- Placeholder: the film frames, service pictures, studio picture, the six Projeler card pictures (tagged "Örnek görsel") and the 3D room
+- Placeholder: the film frames, service pictures, studio picture and the 3D room (Arqli visualisations). The six Projeler pictures are Can Mimarlık posts cut from screenshots of their Instagram grid and upscaled 4x (Real-ESRGAN, `tools/upscale.py`); fine detail and small text are model-made: ask for the originals before going live.
   visualisations (generated, not Can Mimarlık projects). **Projeler** cards are numbered panels
   because we have none of their photos yet.
 
