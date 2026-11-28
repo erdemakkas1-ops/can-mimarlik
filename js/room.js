@@ -10,7 +10,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 // ---------- palettes: four of the studio's directions ----------
 export const STYLES = {
-  sicak:  { name: 'Sıcak minimal', wall: '#d8cbb8', wall2: '#cbbba5', wood: '#7a5b40', fabric: '#d6cab8', fabric2: '#b9ab96', accent: '#5f6247', metal: '#2c2a27', stone: '#d9cdb9' },
+  sicak:  { name: 'Ceviz & traverten', wall: '#dccfbb', wall2: '#cfc0a8', wood: '#6a4630', fabric: '#e2d6c4', fabric2: '#c8b9a2', accent: '#a9855a', metal: '#2c2a27', stone: '#d9cab0' },
   japandi:{ name: 'Japandi',       wall: '#e7e1d6', wall2: '#dcd4c6', wood: '#b38b60', fabric: '#e2dbcf', fabric2: '#c9bfae', accent: '#7c8169', metal: '#2a2826', stone: '#e0d6c4' },
   luks:   { name: 'Modern lüks',   wall: '#9b8d7e', wall2: '#8b7c6d', wood: '#3f3129', fabric: '#3a3633', fabric2: '#2b2826', accent: '#6d1f2b', metal: '#b08d57', stone: '#e6e1da' },
   toprak: { name: 'Toprak & kil',  wall: '#d2a487', wall2: '#bf8a6c', wood: '#8a5d3b', fabric: '#ece2d3', fabric2: '#d7c6b0', accent: '#a4482f', metal: '#2b2622', stone: '#dccab2' },

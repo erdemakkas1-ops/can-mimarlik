@@ -22,6 +22,6 @@ After editing the two inline scripts in `index.html`: `python3 tools/csp.py`.
 2. Put the photos into the Projeler cards (`.ph--ig` panels in `index.html`) and swap the film frames
    for their own interiors (prompts in the Arqli `GEMINI.md`).
 3. Confirm the services list and the five process steps.
-4. Choose the domain, then add absolute `og:image`, `og:url` and `canonical`; regenerate `img/og.jpg` with their name.
+4. og:image / og:url / canonical point at the GitHub Pages address; update them if the domain changes, and regenerate `img/og.jpg` from the new film frame.
 5. Deploy: this folder is self-contained, so it can be moved to its own repo (its `.vercelignore` and
    `vercel.json` are ready) or served from a sub-path.
