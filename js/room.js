@@ -16,10 +16,10 @@ export const STYLES = {
   toprak: { name: 'Toprak & kil',  wall: '#d2a487', wall2: '#bf8a6c', wood: '#8a5d3b', fabric: '#ece2d3', fabric2: '#d7c6b0', accent: '#a4482f', metal: '#2b2622', stone: '#dccab2' },
 };
 export const FLOORS = { mese: 'Meşe parke', ceviz: 'Ceviz parke', traverten: 'Traverten', beton: 'Mikro beton' };
-export const FEATURES = { kemer: 'Kemerli niş', cita: 'Ahşap çıta', mermer: 'Mermer panel', sade: 'Sade sıva' };
+export const FEATURES = { tv: 'Traverten TV duvarı', cita: 'Ahşap çıta', mermer: 'Mermer panel', sade: 'Sade sıva' };
 export const LAMPS = { halka: 'Halka avize', sarkit: 'Glob sarkıt', lambader: 'Lambader' };
 export const KELVIN = { 2700: '#ffb46b', 3000: '#ffc58a', 4000: '#ffe6c9' };
-export const DEFAULT = { W: 5.2, D: 4.2, H: 2.8, style: 'sicak', floor: 'mese', feature: 'kemer', lamp: 'halka', kelvin: 2700 };
+export const DEFAULT = { W: 5.2, D: 4.2, H: 2.8, style: 'sicak', floor: 'mese', feature: 'tv', lamp: 'halka', kelvin: 2700 };
 
 // ---------- textures ----------
 const loader = new THREE.TextureLoader();
@@ -212,29 +212,24 @@ export function build(cfg = {}) {
 
   // ===== fit: the back wall feature and the built-in shelving =====
   const fw = Math.min(2.6, W * .5), fx = .15; // feature width and centre x
-  if (cfg.feature === 'kemer') {
-    const p = part('fit', 'kemerli niş');
-    const aw = Math.min(1.25, fw * .52), ah = 2.15, pw = fw + .1, ph = H;
-    // a raised plaster panel with an arched opening: the opening shows the recess behind it
-    const sh = new THREE.Shape(); sh.moveTo(-pw / 2, 0); sh.lineTo(pw / 2, 0); sh.lineTo(pw / 2, ph); sh.lineTo(-pw / 2, ph); sh.lineTo(-pw / 2, 0);
-    const hole = archShape(aw, ah); sh.holes.push(new THREE.Path(hole.getPoints(48).map(v => new THREE.Vector2(v.x, v.y + .36))));
-    const geo = new THREE.ExtrudeGeometry(sh, { depth: .16, bevelEnabled: false, curveSegments: 32 });
-    const panel = M.wall(); panel.color.set(P.wall).offsetHSL(0, 0, .03);
-    mesh(p, geo, panel, 0, 0, 0);
-    // recess back, a shade darker, and a floating console
-    const back = M.wall2(); back.color.offsetHSL(0, 0, -.04);
-    mesh(p, new THREE.ShapeGeometry(archShape(aw, ah), 32), back, 0, .36, .002, { edges: false, cast: false });
-    mesh(p, box(aw - .08, .05, .3, .01), M.stone(), 0, 1.08, .17, { edges: false });
-    // LED strip following the arch, set back in the reveal
-    const led = M.glow();
-    mesh(p, new THREE.TubeGeometry(new ArchCurve(aw - .03, ah - .015, 0), 96, .011, 6, false), led, 0, .36, .03, { edges: false, cast: false });
-    // decor in the niche: a vase with branches and a bowl
-    mesh(p, new THREE.CylinderGeometry(.06, .085, .3, 24), M.matte('#2f2b28'), -.18, 1.255, .17, { edges: false });
-    for (let i = 0; i < 5; i++) mesh(p, new THREE.CylinderGeometry(.004, .004, .55, 4), M.matte('#4a3a2c'), -.18 + (i - 2) * .03, 1.6, .17, { rz: (i - 2) * .18, edges: false });
-    mesh(p, new THREE.SphereGeometry(.09, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.matte(P.stone), .2, 1.105, .17, { rx: Math.PI, edges: false });
+  if (cfg.feature === 'tv') {
+    const p = part('fit', 'traverten TV duvarı');
+    // a media wall: travertine in the middle, walnut slat bands on both sides, a lit top edge,
+    // a wall-mounted screen and a floating walnut cabinet
+    const sw = .45, stoneW = fw - 2 * sw, wood = M.wood(), n = 7;
+    mesh(p, new THREE.BoxGeometry(stoneW, H - .1, .04), M.stone(), 0, (H - .1) / 2, .02);
+    for (const side of [-1, 1]) {
+      const cx = side * (stoneW / 2 + sw / 2);
+      mesh(p, new THREE.BoxGeometry(sw, H - .1, .02), M.matte('#1f1c19'), cx, (H - .1) / 2, .01, { edges: false });
+      for (let i = 0; i < n; i++) mesh(p, new THREE.BoxGeometry(.03, H - .1, .03), wood, cx - sw / 2 + .05 + i * (sw - .1) / (n - 1), (H - .1) / 2, .035, { edges: i % 3 === 0 ? undefined : false });
+    }
+    const tw = Math.min(1.45, stoneW - .2);
+    mesh(p, new THREE.BoxGeometry(tw, tw * .56, .035), M.matte('#0d0d0e'), 0, 1.5, .0575);
+    mesh(p, box(fw - .1, .4, .36, .01), wood, 0, .5, .19);
+    const led = M.glow(); mesh(p, new THREE.BoxGeometry(fw - .04, .015, .015), led, 0, H - .14, .06, { edges: false, cast: false });
     p.obj.position.set(fx, 0, z0); p.rest.copy(p.obj.position);
-    p.led = { at: new THREE.Vector3(fx, 1.9, z0 + .25) };
-    p.anchor = new THREE.Vector3(fx + aw / 2, 2.15, z0 + .1);
+    p.led = { at: new THREE.Vector3(fx, H - .3, z0 + .35) };
+    p.anchor = new THREE.Vector3(fx + fw / 2, 2.1, z0 + .06);
   } else if (cfg.feature === 'cita') {
     const p = part('fit', 'ahşap çıta');
     const wood = M.wood(); const n = Math.round(fw / .06);
