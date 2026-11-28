@@ -29,7 +29,6 @@
     const w = smooth(2.4, 3.9, t), k3 = smooth(5.3, 6.6, t), k4 = smooth(8.4, 9.9, t);
     // the sketch turns into the finished surfaces from left to right, behind a warm line
     f2.style.clipPath = `inset(0 ${((1 - w) * 100).toFixed(2)}% 0 0)`;
-    seam.style.left = (w * 100) + '%'; seam.style.opacity = w > 0 && w < 1 ? 1 : 0;
     f3.style.opacity = k3; f4.style.opacity = k4;
     // a slow push-in over the whole film
     const s = 1.07 - .07 * t / T_END;
@@ -43,10 +42,14 @@
     railBtns.forEach((b, i) => { b.classList.toggle('on', i === ci); b.setAttribute('aria-current', i === ci ? 'step' : 'false'); });
     // tags sit on points of the picture: map them through object-fit: cover, the object-position and the push-in
     // object-fit: cover; object-position 52% 50% on the wide frames, centred on the tall ones (keep in step with the CSS)
-    // wide screens: object-fit: cover, object-position 52% 50%; tall screens: object-fit: contain, 50% 36% (keep in step with the CSS)
+    // wide screens: object-fit: cover, object-position 52% 50%; tall screens: see below
     const IA = 1280 / 714;
     let rw, rh, ox, oy;
-    if (portrait.matches) { rw = Math.min(W, H * IA); rh = rw / IA; ox = (W - rw) * .5; oy = (H - rh) * .36; }
+    if (portrait.matches) {
+      // a band under the header, 52% (62% on screens 720px or taller) of the stage tall, object-fit: cover at 52% 50% (keep in step with the CSS)
+      const top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head')) || 70) + 6, bh = H * (H >= 720 ? .62 : .52);
+      rw = W / bh > IA ? W : bh * IA; rh = rw / IA; ox = (W - rw) * .52; oy = top + (bh - rh) * .5;
+    }
     else { rw = W / H > IA ? W : H * IA; rh = rw / IA; ox = (W - rw) * .52; oy = (H - rh) * .5; }
     for (const g of tags) {
       const p = g.d;

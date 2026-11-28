@@ -98,11 +98,11 @@ p{text-wrap:pretty}
 .live-film .film .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .frames{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
 .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
-/* tall screens: the whole room fits the width, the picture sits in the upper middle and the text below it */
-@media (max-aspect-ratio:4/5){.fr img{object-fit:contain;object-position:50% 36%}.frames{transition:opacity .6s}.stage.at-intro .frames{opacity:.3}}
+/* tall screens: a wide band of the room under the header, the text below it */
+@media (max-aspect-ratio:4/5){.live-film .film .fr img{inset:auto 0 auto 0;top:calc(var(--head) + 6px);height:52%;object-fit:cover;object-position:52% 50%}.frames{transition:opacity .6s}.stage.at-intro .frames{opacity:.3}}
 .live-film .film .stage{background:#1b1916}
 .fr-1,.fr-2,.fr-3,.seam{display:none}
-.live-film .film .fr-1,.live-film .film .fr-2,.live-film .film .fr-3,.live-film .film .seam{display:block}
+.live-film .film .fr-1,.live-film .film .fr-2,.live-film .film .fr-3{display:block}
 .live-film .film .fr-2 img{clip-path:inset(0 100% 0 0)}
 .live-film .film .fr-3 img,.live-film .film .fr-4 img{opacity:0}
 .seam{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:var(--warm);box-shadow:0 0 18px 4px rgba(220,166,100,.55);opacity:0}
@@ -474,3 +474,4 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .ph-tag{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:99px;background:rgba(27,25,22,.62);color:#efebe4;font:500 .62rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(4px)}
 
 @media (max-width:760px) and (max-height:640px){.intro{top:calc(var(--head) + 6px)}.intro h1{font-size:clamp(1.8rem,8.4vw,2.4rem)}.intro p{font-size:.82rem;margin-top:8px}.hint{margin-top:10px}}
+@media (max-aspect-ratio:4/5) and (min-height:720px){.live-film .film .fr img{height:62%}}
